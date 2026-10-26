@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3XDQHJBQQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var gaConfig = {};
+    try {
+      if (location.search.indexOf('internal=1') !== -1) localStorage.setItem('aliba_internal', '1');
+      if (location.search.indexOf('internal=0') !== -1) localStorage.removeItem('aliba_internal');
+      if (localStorage.getItem('aliba_internal') === '1') gaConfig.traffic_type = 'internal';
+    } catch (e) {}
+    gtag('config', 'G-P3XDQHJBQQ', gaConfig);
+    if (location.search.indexOf('internal=') !== -1) {
+      window.addEventListener('DOMContentLoaded', function () {
+        var box = document.createElement('div');
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#222;color:#fff;font-size:14px;';
+        box.textContent = gaConfig.traffic_type === 'internal'
+          ? 'この端末は、アクセス数の集計から除外されます'
+          : '除外を解除しました。この端末のアクセスは集計に入ります';
+        document.body.appendChild(box);
+        setTimeout(function () { box.remove(); }, 8000);
+      });
+    }
+  </script>
+<!-- amazon_click: Amazon リンクのクリック計測 -->
+<script>
+(function () {
+  var SITE = 'relaxheal';
+  var HOST = /(^|\.)amazon\.co\.jp$|^amzn\.(to|asia)$|^a\.co$/i;
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  function asinOf(u) {
+    var m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|o\/ASIN|exec\/obidos\/ASIN)\/([A-Z0-9]{10})/i);
+    if (m) return m[1].toUpperCase();
+    var q = u.search.match(/[?&]asin=([A-Z0-9]{10})/i);
+    if (q) return q[1].toUpperCase();
+    return /\/stores\//.test(u.pathname) ? 'store' : '';
+  }
+  function nameOf(a) {
+    var sel = '[class*="name"],[class*="title"],h2,h3,h4';
+    var el = a.querySelector(sel), img = a.querySelector('img[alt]');
+    var t = clean(el && el.textContent) || clean(img && img.alt);
+    if (!t) {
+      var box = a.closest('article,li,[class*="card"],[class*="item"],[class*="product"]');
+      if (box) {
+        var bi = box.querySelector('img[alt]'), be = box.querySelector(sel);
+        t = clean(bi && bi.alt) || clean(be && be.textContent);
+      }
+    }
+    return t || clean(a.getAttribute('aria-label')) || clean(a.textContent);
+  }
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!HOST.test(u.hostname) || typeof gtag !== 'function') return;
+    gtag('event', 'amazon_click', {
+      asin: asinOf(u),
+      product_name: nameOf(a),
+      site: SITE,
+      page_path: location.pathname,
+      link_url: (u.origin + u.pathname).slice(0, 100),
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+})();
+</script>
+  <!-- /GA4 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>車のシート用クッションの選び方｜4つのポイントと運転前の確認 | relax heal（リラックスヒール）公式コラム</title>
+  <meta name="description" content="車のシートに敷くクッションは、厚み・ずれにくさ・蒸れにくさ・サイズの4つで選ぶのが基本です。敷いたあと運転する前に確かめたいことも、relax heal（リラックスヒール）がまとめました。" />
+  <link rel="canonical" href="https://www.aliba.online/relaxheal/column/car-seat-cushion-guide.html" />
+  <link rel="icon" href="https://www.aliba.online/relaxheal/画像/ロゴ/1464×600.png?v=3" type="image/png" />
+  <meta property="og:site_name" content="relax heal" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="車のシート用クッションの選び方｜4つのポイントと運転前の確認 | relax heal（リラックスヒール）公式コラム" />
+  <meta property="og:description" content="車のシートに敷くクッションは、厚み・ずれにくさ・蒸れにくさ・サイズの4つで選ぶのが基本です。敷いたあと運転する前に確かめたいことも、relax heal（リラックスヒール）がまとめました。" />
+  <meta property="og:url" content="https://www.aliba.online/relaxheal/column/car-seat-cushion-guide.html" />
+  <meta property="og:image" content="https://www.aliba.online/relaxheal/assets/images/products/hero-b09bfy2v8n.jpg" />
+  <meta property="og:image:alt" content="relax heal ゲルクッション" />
+  <meta property="article:published_time" content="2026-10-26" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="車のシート用クッションの選び方｜4つのポイントと運転前の確認 | relax heal（リラックスヒール）公式コラム" />
+  <meta name="twitter:description" content="車のシートに敷くクッションは、厚み・ずれにくさ・蒸れにくさ・サイズの4つで選ぶのが基本です。敷いたあと運転する前に確かめたいことも、relax heal（リラックスヒール）がまとめました。" />
+  <meta name="twitter:image" content="https://www.aliba.online/relaxheal/assets/images/products/hero-b09bfy2v8n.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://www.aliba.online/relaxheal/column/car-seat-cushion-guide.html#article",
+    "headline": "車のシート用クッションの選び方｜4つのポイントと運転前の確認",
+    "description": "車のシートに敷くクッションは、厚み・ずれにくさ・蒸れにくさ・サイズの4つで選ぶのが基本です。敷いたあと運転する前に確かめたいことも、relax heal（リラックスヒール）がまとめました。",
+    "datePublished": "2026-10-26",
+    "dateModified": "2026-10-26",
+    "inLanguage": "ja",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.aliba.online/relaxheal/column/car-seat-cushion-guide.html"
+    },
+    "image": "https://www.aliba.online/relaxheal/assets/images/products/hero-b09bfy2v8n.jpg",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://www.aliba.online/relaxheal/#organization",
+      "name": "relax heal"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.aliba.online/relaxheal/#organization",
+      "name": "relax heal",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.aliba.online/relaxheal/%E7%94%BB%E5%83%8F/%E3%83%AD%E3%82%B4/1464%C3%97600.png"
+      }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "relax heal TOP",
+        "item": "https://www.aliba.online/relaxheal/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "コラム一覧",
+        "item": "https://www.aliba.online/relaxheal/column/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "車のシート用クッションの選び方｜4つのポイントと運転前の確認",
+        "item": "https://www.aliba.online/relaxheal/column/car-seat-cushion-guide.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "車のシートに厚いクッションを敷いても大丈夫ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "車とクッションの取扱説明書を先に読んでください。敷いたら運転の姿勢とシートベルトを合わせ直し、この記事の「運転する前に確かめること」をすべて満たすかを確かめます。ひとつでも満たせないときは、運転席では使わないでください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "夏の車で蒸れにくいのは、どんな素材ですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "素材の名前だけでは決まりません。格子状のゲルのような隙間のある構造か、カバーに何が使われているかを、製品ごとの説明で確かめて選んでください。低反発ウレタンは、素材によっては熱や湿気がこもりやすいことがあります。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "運転席と助手席で、選び方は変わりますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "どの席でも、車の取扱説明書の注意と、シートベルトを正しい位置で着けられるかを見てください。助手席に人が座ったことを感知する仕組みがある車では、クッションの使い方に注意が書かれている場合があります。運転席では、さらにペダルとハンドルの操作、前や後ろの見え方も確かめましょう。"
+        }
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#" class="logo-link">
+        <img src="../画像/ロゴ/linkedin_banner_image_1.png" alt="relax heal" class="logo-image" />
+      </a>
+      <button class="hamburger-btn" aria-label="メニュー" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="global-nav">
+        <ul>
+          <li class="has-dropdown">
+            <a href="#">商品カテゴリー</a>
+            <div class="dropdown-panel">
+              <div class="dropdown-category">
+                <button class="dropdown-category-btn" data-category="gel">
+                  <span>ゲルクッション</span>
+                  <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="dropdown-subcategories">
+                  <a href="../categories/normal.html">通常サイズ</a>
+                  <a href="../categories/large.html">大判サイズ</a>
+                  <a href="../categories/color-cover.html">カラーカバー</a>
+                  <a href="../categories/thick.html">極厚タイプ</a>
+                  <a href="../categories/donut.html">ドーナツ型</a>
+                </div>
+              </div>
+              <a href="../categories/low-rebound.html" class="dropdown-category-link">低反発クッション</a>
+              <a href="../categories/neck-stretcher.html" class="dropdown-category-link">ネックストレッチャー</a>
+              <a href="../categories/all.html" class="dropdown-category-link nav-all-products">全ての商品を見る</a>
+            </div>
+          </li>
+          <li><a href="../index.html#supervision">信頼と実績</a></li>
+          <li><a href="../index.html#products">新着アイテム</a></li>
+          <li><a href="../index.html#product-series">商品シリーズ</a></li>
+          <li><a href="../index.html#concept">ブランドコンセプト</a></li>
+          <li><a href="../index.html#news">お知らせ</a></li>
+          <li class="nav-back-to-top"><a href="../index.html#">トップに戻る</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="category-page">
+    <div class="column-article-container">
+      <nav class="breadcrumb">
+        <a href="../index.html">ホーム</a> &gt; <a href="index.html">コラム一覧</a> &gt; <span>車のシート用クッションの選び方｜4つのポイントと運転前の確認</span>
+      </nav>
+
+      <article class="column-article">
+        <header class="column-article-header">
+          <p class="column-article-date"><time datetime="2026-10-26">2026.10.26</time></p>
+          <h1 class="column-article-title">車のシート用クッションの選び方｜4つのポイントと運転前の確認</h1>
+        </header>
+
+        <div class="column-article-body">
+          <p>車のシートに敷くクッションは、次の4つで選ぶのが基本です。</p>
+          <ul>
+            <li><strong>厚み</strong>：座る高さがどれくらい変わるか</li>
+            <li><strong>ずれにくさ</strong>：乗り降りや運転の姿勢で、位置が変わらないか</li>
+            <li><strong>蒸れにくさ</strong>：体とクッションが触れる部分に、熱や湿気がこもりにくいか</li>
+            <li><strong>サイズ</strong>：シートに置いたとき、縁が浮かずに安定するか</li>
+          </ul>
+          <p>困りごと別の目安は次のとおりです。</p>
+          <ul>
+            <li>夏の蒸れが気になる：格子状のゲルのような隙間のある構造かどうかと、製品の説明を確かめる</li>
+            <li>包み込まれる座り心地が好き：低反発ウレタン</li>
+            <li>座ったときにお尻の真ん中あたりが座面に当たるのを避けたい：中央に穴の開いた円座（ドーナツ型）。穴の位置と体の当たり方は、実際に座って確かめる</li>
+          </ul>
+          <p>どれを選んでも、敷いたあとは運転する前に、下の「<a href="#before-driving">運転する前に確かめること</a>」を見てください。車とクッションの取扱説明書も先に読んでおきましょう。</p>
+
+          <h2>車のクッションを選ぶ4つのポイント</h2>
+          <h3>厚み：表示の厚さと、座ったときの高さは違う</h3>
+          <p>クッションを敷くと、座る位置は高くなります。どれくらい高くなるかは、表示の厚さだけでは決まりません。座ったときにどれだけ沈むかでも変わるので、実際に敷いて確かめましょう。</p>
+
+          <h3>ずれにくさ：裏の滑り止めとカバーを見る</h3>
+          <p>シートの傾きや形は車によって違います。クッションの裏に滑り止めがあるか、カバーがシートの表面ですべりにくいかを見ておきましょう。</p>
+
+          <h3>蒸れにくさ：体と触れる部分に熱がこもらないか</h3>
+          <p>日差しを受けた車内は、短い時間でも暑くなります。蒸れにくさは素材の名前だけでは決まらず、クッションの構造やカバーの素材、使い方でも変わります。格子状のゲルのように隙間のある構造か、カバーに何が使われているかを、製品ごとの説明で確かめましょう。</p>
+          <p>使わないときは直射日光の当たる場所に置いたままにせず、製品の注意書きに従って保管してください。</p>
+
+          <h3>サイズ：平らな部分の寸法と比べる</h3>
+          <p>まず、座面の平らな部分の幅と奥行きを測り、商品のサイズと比べます。</p>
+          <p>両脇が盛り上がった形のシートでは、大きいクッションは縁が浮くことがあります。実際に置いて、縁が浮かず安定しているかも見てください。</p>
+
+          <h2>素材と形で比べる</h2>
+          <p>素材の違いは、座り心地と蒸れやすさに出ます。</p>
+          <style>
+            .cushion-compare {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 18px 0;
+              font-size: 15px;
+            }
+            .cushion-compare th,
+            .cushion-compare td {
+              border: 1px solid var(--border);
+              padding: 12px 14px;
+              text-align: left;
+              vertical-align: top;
+            }
+            .cushion-compare thead th {
+              background: var(--accent-soft);
+              color: var(--text);
+              font-weight: 700;
+            }
+            .cushion-compare tbody th {
+              background: var(--panel-soft);
+              white-space: nowrap;
+            }
+            @media (max-width: 768px) {
+              .cushion-compare { font-size: 13px; }
+              .cushion-compare th,
+              .cushion-compare td { padding: 9px 8px; }
+            }
+          </style>
+          <div style="overflow-x:auto;">
+            <table class="cushion-compare">
+              <thead>
+                <tr>
+                  <th scope="col">素材</th>
+                  <th scope="col">座り心地</th>
+                  <th scope="col">気をつけたいこと</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">ゲル（格子状）</th>
+                  <td>弾力で押し返し、面で支える。格子状で隙間のある構造</td>
+                  <td>座る高さは、厚さと沈み方で変わる。敷いて確かめる</td>
+                </tr>
+                <tr>
+                  <th scope="row">低反発ウレタン</th>
+                  <td>ゆっくり沈んで、体のかたちに沿う</td>
+                  <td>素材によっては、熱や湿気がこもりやすいことがある</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>※一般的な素材の傾向です。感じ方は体格やシートとの相性で変わります。</p>
+          <p>形には、四角い座布団型と、中央に穴の開いた円座（ドーナツ型）があります。円座は、中央に穴がある形です。穴の位置と座ったときの体の当たり方は、実際に座って確かめましょう。円座を選ぶときも、裏面の滑り止めを見て、自分の車のシートで位置が動かないかを確かめましょう。ゲルでできた円座もあるので、素材と形は組み合わせて選べます。</p>
+          <p>素材の違いは、「<a href="gel-vs-lowrebound.html">ゲルクッションと低反発クッションの違いと選び方</a>」でくわしく解説しています。円座の向き不向きは、「<a href="donut-cushion-guide.html">円座クッションのメリット・デメリット</a>」をご覧ください。</p>
+
+          <h2 id="before-driving">運転する前に確かめること</h2>
+          <p>クッションを敷くと、座る位置が変わります。運転席で使うなら、クッションを敷いた状態で、運転の姿勢とシートベルトを合わせ直してください。</p>
+          <p>合わせ直す手順は、車の取扱説明書に従います。エンジンをかけるときや、車が動かないようにする方法も、取扱説明書のとおりにしてください。分からないときは、車の販売店などに確かめましょう。</p>
+          <h3>運転の姿勢とシートベルト</h3>
+          <p>目安は、JAF（日本自動車連盟）の「<a href="https://jaf.or.jp/common/kuruma-qa/category-drive/subcategory-safety/faq120" target="_blank" rel="noopener noreferrer">正しい運転姿勢とは？</a>」をもとにまとめました。</p>
+          <ul>
+            <li>シートに深く座り、お尻と背もたれのあいだに隙間がない</li>
+            <li>頭上が窮屈でなく、前がよく見える</li>
+            <li>エンジンをかけてブレーキペダルを強く踏んだとき、ひざが伸びきっていない</li>
+            <li>ハンドルのいちばん上を握っても、ひじが伸びきらず、腕まわりも窮屈でない</li>
+            <li>ハンドルでメーターが隠れていない</li>
+            <li>ヘッドレストの上下の真ん中が、後頭部の真ん中と同じくらいの高さにある</li>
+            <li>腰ベルトが腰骨を押さえている</li>
+            <li>肩ベルトが首やあごにかからず、肩から外れていない。肩ベルトの高さを調整できる車では、鎖骨の真ん中あたりを通る</li>
+            <li>腰ベルトにも肩ベルトにも、ゆるみやねじれがない</li>
+            <li>運転の姿勢のまま、ルームミラーの真ん中に後ろの窓の真ん中が映る</li>
+            <li>運転の姿勢のまま、ドアミラーの内側4分の1ほどに自分の車が映り、地平線が鏡の真ん中あたりに来る</li>
+          </ul>
+          <h3>クッションについて</h3>
+          <ul>
+            <li>運転の姿勢でペダルやハンドルを操作しても、クッションが動かない</li>
+          </ul>
+          <p>ひとつでも満たせないときや、取扱説明書で使い方が制限されているときは、運転席では使わないでください。薄いクッションに替えた場合も、同じように確かめます。</p>
+
+          <h2>長く運転する日に気をつけたいこと</h2>
+          <ul>
+            <li><strong>運転中に位置を直さない</strong>：ずれが気になったら、安全な場所に停車してから直してください。直してもずれるなら、運転席では使わないでください。</li>
+            <li><strong>こまめに休憩をとる</strong>：同じ姿勢が長く続かないように、休憩のたびに車を降りて体を動かしましょう。</li>
+            <li><strong>違和感が続くときは使うのをやめる</strong>：体の痛みや違和感が続く場合は、使うのをやめて、医療機関にご相談ください。クッションは治療を目的とした商品ではありません。</li>
+          </ul>
+
+          <h2>relax heal のクッション</h2>
+          <p>relax heal（リラックスヒール）のゲルクッションは、通常サイズが3,680円です。厚さ6cmの極厚タイプは、通常サイズと大判サイズから選べます。中央に穴の開いたドーナツゲル（3,980円〜）もあります。ラインナップは<a href="../categories/all.html">全ての商品一覧</a>からご確認いただけます。</p>
+
+          <h2>よくある質問</h2>
+          <h3>車のシートに厚いクッションを敷いても大丈夫ですか？</h3>
+          <p>車とクッションの取扱説明書を先に読んでください。敷いたら運転の姿勢とシートベルトを合わせ直し、この記事の「<a href="#before-driving">運転する前に確かめること</a>」をすべて満たすかを確かめます。ひとつでも満たせないときは、運転席では使わないでください。</p>
+
+          <h3>夏の車で蒸れにくいのは、どんな素材ですか？</h3>
+          <p>素材の名前だけでは決まりません。格子状のゲルのような隙間のある構造か、カバーに何が使われているかを、製品ごとの説明で確かめて選んでください。低反発ウレタンは、素材によっては熱や湿気がこもりやすいことがあります。</p>
+
+          <h3>運転席と助手席で、選び方は変わりますか？</h3>
+          <p>どの席でも、車の取扱説明書の注意と、シートベルトを正しい位置で着けられるかを見てください。助手席に人が座ったことを感知する仕組みがある車では、クッションの使い方に注意が書かれている場合があります。運転席では、さらにペダルとハンドルの操作、前や後ろの見え方も確かめましょう。</p>
+        </div>
+
+        <div class="column-article-cta">
+          <p>relax heal（リラックスヒール）は、ゲルクッションと姿勢ケア雑貨を展開しています。</p>
+          <a class="column-cta-btn" href="../categories/all.html">商品を見る</a>
+        </div>
+
+        <div class="column-article-back">
+          <a href="index.html">‹ コラム一覧に戻る</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <h3 class="footer-logo">relax heal</h3>
+          <p style="margin-top: 8px; font-size: 14px;">快適な座り心地を追求したゲルクッション</p>
+        </div>
+        <div>
+          <h4>メニュー</h4>
+          <ul>
+            <li><a href="../index.html#supervision">信頼と実績</a></li>
+            <li><a href="../index.html#products">新着アイテム</a></li>
+            <li><a href="../index.html#product-series">商品シリーズ</a></li>
+            <li><a href="../index.html#concept">ブランドコンセプト</a></li>
+            <li><a href="../index.html#news">お知らせ</a></li>
+            <li><a href="index.html">コラム</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ポリシー</h4>
+          <ul>
+            <li><a href="../policies/terms.html">特定商取引法に基づく表示</a></li>
+            <li><a href="../policies/returns.html">返品・交換について</a></li>
+            <li><a href="../policies/shipping.html">配送ポリシー</a></li>
+            <li><a href="https://www.aliba.online/policies/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>お問い合わせ</h4>
+          <ul>
+            <li><a href="../policies/contact.html">お問い合わせフォーム</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 relax heal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+  <style>
+    .category-page {
+      background: var(--bg);
+      min-height: 80vh;
+      padding-top: 80px;
+    }
+
+    .column-article-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .column-article {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 40px 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .column-article-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .column-article-date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .column-article-title {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .column-article-body {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .column-article-body h2 {
+      font-size: 1.3rem;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      line-height: 1.5;
+    }
+
+    .column-article-body h3 {
+      font-size: 1.1rem;
+      margin: 28px 0 10px;
+      line-height: 1.5;
+    }
+
+    .column-article-body p {
+      margin: 14px 0;
+    }
+
+    .column-article-body ul,
+    .column-article-body ol {
+      margin: 14px 0;
+      padding-left: 24px;
+    }
+
+    .column-article-body li {
+      margin: 6px 0;
+    }
+
+    .column-article-body a {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .column-article-body a:hover {
+      text-decoration: underline;
+    }
+
+    .column-article-cta {
+      margin-top: 40px;
+      padding: 28px 24px;
+      background: var(--accent-soft);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .column-article-cta p {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .column-cta-btn {
+      display: inline-block;
+      padding: 12px 36px;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: opacity 0.2s ease;
+    }
+
+    .column-cta-btn:hover {
+      opacity: 0.85;
+    }
+
+    .column-article-back {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .column-article-back a {
+      color: var(--accent-strong);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .column-article-back a:hover {
+      text-decoration: underline;
+    }
+
+    /* モバイル対応 */
+    @media (max-width: 768px) {
+      .category-page {
+        padding-top: 60px;
+      }
+
+      .column-article-container {
+        padding: 24px 16px 60px;
+      }
+
+      .column-article {
+        padding: 28px 20px 32px;
+      }
+
+      .column-article-title {
+        font-size: 1.35rem;
+      }
+
+      .column-article-body {
+        font-size: 15px;
+      }
+    }
+  </style>
+</body>
+</html>
