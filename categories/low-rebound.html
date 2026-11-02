@@ -94,6 +94,12 @@
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "すべての商品",
+        "item": "https://www.aliba.online/relaxheal/categories/all.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "低反発クッション",
         "item": "https://www.aliba.online/relaxheal/categories/low-rebound.html"
       }
@@ -184,7 +190,7 @@
   <main class="category-page">
     <div class="category-container">
       <nav class="breadcrumb">
-        <a href="../index.html">ホーム</a> &gt; <a href="#">商品カテゴリー</a> &gt; <span>低反発クッション</span>
+        <a href="../index.html">ホーム</a> &gt; <a href="all.html">すべての商品</a> &gt; <span>低反発クッション</span>
       </nav>
 
       <div class="category-header">
@@ -204,6 +210,20 @@
           </div>
         </a>
       </div>
+
+      <section class="category-guide" aria-label="低反発クッションの選び方">
+        <h2>低反発クッションの一般的な特徴</h2>
+        <p>一般に低反発クッションは、低反発ウレタン（ゆっくり沈むスポンジ状の素材）を使ったクッションを指します。体重をかけるとゆっくり沈み込み、体のかたちに沿います。跳ね返りが少なく、包み込まれるような座り心地が持ち味です。このページの商品の素材や厚みは、リンク先の商品ページの説明で確かめてください。</p>
+        <h2>選ぶときに確かめたいこと</h2>
+        <ul>
+          <li><strong>厚み</strong>：沈み込みが深い素材なので、薄いものだとクッションが沈みきって、下の座面の硬さを感じること（底づき）があります。フィット感と支えの両方がほしいなら、厚みのあるものが選びやすくなります。</li>
+          <li><strong>季節</strong>：体と触れる面が広いぶん、暑い時期は蒸れを感じることがあります。底冷えが気になる寒い時期は、密着してあたたかみを感じやすい素材です。</li>
+          <li><strong>大きさ</strong>：椅子の座面より大きすぎると、座ったときに不安定になります。座面と同じか、やや小さめを目安にしてください。</li>
+        </ul>
+        <h2>ゲルクッションと迷ったら</h2>
+        <p>弾力で押し返す座り心地が好きな方には、ゲルクッションが向いています。蒸れにくさを重視するなら、格子状のゲルのように隙間のある構造かどうかを確かめてください。手入れの方法は、製品ごとの説明に従いましょう。やわらかく包み込まれる座り心地を求めるなら、低反発クッションです。2つの違いは「<a href="../column/gel-vs-lowrebound.html">ゲルクッションと低反発クッションの違いと選び方</a>」の比較表にまとめています。</p>
+        <p>relax heal（リラックスヒール）のゲルクッションは、<a href="normal.html">通常サイズ</a>・<a href="large.html">大判サイズ</a>・<a href="thick.html">極厚タイプ</a>・<a href="donut.html">円座クッション（ドーナツ型）</a>から選べます。<a href="all.html">すべての商品</a>も1ページで見られます。</p>
+      </section>
     </div>
   </main>
 
@@ -373,6 +393,46 @@
 
     .category-product-card:hover .category-product-btn {
       opacity: 0.9;
+    }
+
+    .category-guide {
+      margin-top: 48px;
+      padding: 28px 24px;
+      background: var(--panel);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .category-guide h2 {
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .category-guide h2:not(:first-child) {
+      margin-top: 28px;
+    }
+
+    .category-guide p,
+    .category-guide li {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .category-guide ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    .category-guide li + li {
+      margin-top: 8px;
+    }
+
+    .category-guide a {
+      color: #1d66b0;
+      text-decoration: underline;
     }
 
     @media (max-width: 768px) {
