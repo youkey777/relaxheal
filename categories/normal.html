@@ -94,6 +94,12 @@
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "すべての商品",
+        "item": "https://www.aliba.online/relaxheal/categories/all.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "ゲルクッション - 通常サイズ",
         "item": "https://www.aliba.online/relaxheal/categories/normal.html"
       }
@@ -272,7 +278,7 @@
   <main class="category-page">
     <div class="category-container">
       <nav class="breadcrumb">
-        <a href="../index.html">ホーム</a> &gt; <a href="#">商品カテゴリー</a> &gt; <span>通常サイズ</span>
+        <a href="../index.html">ホーム</a> &gt; <a href="all.html">すべての商品</a> &gt; <span>通常サイズ</span>
       </nav>
 
       <div class="category-header">
@@ -336,6 +342,20 @@
           </div>
         </a>
       </div>
+
+      <section class="category-guide" aria-label="通常サイズのゲルクッションの選び方">
+        <h2>通常サイズのゲルクッションとは</h2>
+        <p>ゲルクッションは、弾力のあるゲル素材でできたクッションです。座ると素材がしなり、体重を面で受け止めます。お使いの椅子の座面に合う大きさかどうかは、下の「大きさ」を目安に確かめてください。</p>
+        <h2>通常サイズの中での選び方</h2>
+        <ul>
+          <li><strong>カバーの色</strong>：このページのカラーカバー付きゲルクッションは、ネイビー・グレー・ベージュの3色です。ブラックは<a href="color-cover.html">カラーカバー付きゲルクッション</a>の一覧にあります。</li>
+          <li><strong>厚み</strong>：クッションが沈みきって、下の座面の硬さを感じることを「底づき」といいます。底づきが気になる方には「ゲルクッション 通常×極厚タイプ」があります。ほかの厚いタイプは<a href="thick.html">極厚タイプ</a>の一覧で見られます。</li>
+          <li><strong>大きさ</strong>：座面の広い椅子には、<a href="large.html">大判サイズ</a>も候補です。座面と同じか、やや小さめを目安に、大きさが合うか確かめてください。</li>
+          <li><strong>形</strong>：お尻の中心が座面に直接当たりにくい形がよければ、中央に穴のある<a href="donut.html">円座クッション（ドーナツ型）</a>があります。</li>
+        </ul>
+        <h2>使う場所で迷ったら</h2>
+        <p>車のシートに敷くときの厚みやずれにくさの確かめ方は「<a href="../column/car-seat-cushion-guide.html">車のシート用クッションの選び方</a>」にまとめています。低反発クッションとどちらにするか迷ったら、「<a href="../column/gel-vs-lowrebound.html">ゲルクッションと低反発クッションの違いと選び方</a>」をご覧ください。</p>
+      </section>
     </div>
   </main>
 
@@ -505,6 +525,46 @@
 
     .category-product-card:hover .category-product-btn {
       opacity: 0.9;
+    }
+
+    .category-guide {
+      margin-top: 48px;
+      padding: 28px 24px;
+      background: var(--panel);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    .category-guide h2 {
+      font-size: 1.3rem;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .category-guide h2:not(:first-child) {
+      margin-top: 28px;
+    }
+
+    .category-guide p,
+    .category-guide li {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .category-guide ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    .category-guide li + li {
+      margin-top: 8px;
+    }
+
+    .category-guide a {
+      color: #1d66b0;
+      text-decoration: underline;
     }
 
     @media (max-width: 768px) {
