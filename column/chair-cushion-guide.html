@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3XDQHJBQQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var gaConfig = {};
+    try {
+      if (location.search.indexOf('internal=1') !== -1) localStorage.setItem('aliba_internal', '1');
+      if (location.search.indexOf('internal=0') !== -1) localStorage.removeItem('aliba_internal');
+      if (localStorage.getItem('aliba_internal') === '1') gaConfig.traffic_type = 'internal';
+    } catch (e) {}
+    gtag('config', 'G-P3XDQHJBQQ', gaConfig);
+    if (location.search.indexOf('internal=') !== -1) {
+      window.addEventListener('DOMContentLoaded', function () {
+        var box = document.createElement('div');
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#222;color:#fff;font-size:14px;';
+        box.textContent = gaConfig.traffic_type === 'internal'
+          ? 'この端末は、アクセス数の集計から除外されます'
+          : '除外を解除しました。この端末のアクセスは集計に入ります';
+        document.body.appendChild(box);
+        setTimeout(function () { box.remove(); }, 8000);
+      });
+    }
+  </script>
+<!-- amazon_click: Amazon リンクのクリック計測 -->
+<script>
+(function () {
+  var SITE = 'relaxheal';
+  var HOST = /(^|\.)amazon\.co\.jp$|^amzn\.(to|asia)$|^a\.co$/i;
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  function asinOf(u) {
+    var m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|o\/ASIN|exec\/obidos\/ASIN)\/([A-Z0-9]{10})/i);
+    if (m) return m[1].toUpperCase();
+    var q = u.search.match(/[?&]asin=([A-Z0-9]{10})/i);
+    if (q) return q[1].toUpperCase();
+    return /\/stores\//.test(u.pathname) ? 'store' : '';
+  }
+  function nameOf(a) {
+    var sel = '[class*="name"],[class*="title"],h2,h3,h4';
+    var el = a.querySelector(sel), img = a.querySelector('img[alt]');
+    var t = clean(el && el.textContent) || clean(img && img.alt);
+    if (!t) {
+      var box = a.closest('article,li,[class*="card"],[class*="item"],[class*="product"]');
+      if (box) {
+        var bi = box.querySelector('img[alt]'), be = box.querySelector(sel);
+        t = clean(bi && bi.alt) || clean(be && be.textContent);
+      }
+    }
+    return t || clean(a.getAttribute('aria-label')) || clean(a.textContent);
+  }
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!HOST.test(u.hostname) || typeof gtag !== 'function') return;
+    gtag('event', 'amazon_click', {
+      asin: asinOf(u),
+      product_name: nameOf(a),
+      site: SITE,
+      page_path: location.pathname,
+      link_url: (u.origin + u.pathname).slice(0, 100),
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+})();
+</script>
+  <!-- /GA4 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること | relax heal（リラックスヒール）公式コラム</title>
+  <meta name="description" content="椅子に敷くクッションは、座面の平らな部分を測って大きさを決め、厚み、素材の順に選びます。木のダイニングチェア・オフィスチェア・ゲーミングチェアで最初に確かめることを、relax heal（リラックスヒール）が表にまとめました。" />
+  <link rel="canonical" href="https://www.aliba.online/relaxheal/column/chair-cushion-guide.html" />
+  <link rel="icon" href="https://www.aliba.online/relaxheal/画像/ロゴ/1464×600.png?v=3" type="image/png" />
+  <meta property="og:site_name" content="relax heal" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること | relax heal（リラックスヒール）公式コラム" />
+  <meta property="og:description" content="椅子に敷くクッションは、座面の平らな部分を測って大きさを決め、厚み、素材の順に選びます。木のダイニングチェア・オフィスチェア・ゲーミングチェアで最初に確かめることを、relax heal（リラックスヒール）が表にまとめました。" />
+  <meta property="og:url" content="https://www.aliba.online/relaxheal/column/chair-cushion-guide.html" />
+  <meta property="og:image" content="https://www.aliba.online/relaxheal/assets/images/products/hero-b09bfy2v8n.jpg" />
+  <meta property="og:image:alt" content="relax heal ゲルクッション" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること | relax heal（リラックスヒール）公式コラム" />
+  <meta name="twitter:description" content="椅子に敷くクッションは、座面の平らな部分を測って大きさを決め、厚み、素材の順に選びます。木のダイニングチェア・オフィスチェア・ゲーミングチェアで最初に確かめることを、relax heal（リラックスヒール）が表にまとめました。" />
+  <meta name="twitter:image" content="https://www.aliba.online/relaxheal/assets/images/products/hero-b09bfy2v8n.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://www.aliba.online/relaxheal/column/chair-cushion-guide.html#article",
+    "headline": "椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること",
+    "description": "椅子に敷くクッションは、座面の平らな部分を測って大きさを決め、厚み、素材の順に選びます。木のダイニングチェア・オフィスチェア・ゲーミングチェアで最初に確かめることを、relax heal（リラックスヒール）が表にまとめました。",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "inLanguage": "ja",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.aliba.online/relaxheal/column/chair-cushion-guide.html"
+    },
+    "image": "https://www.aliba.online/relaxheal/assets/images/products/hero-b09bfy2v8n.jpg",
+    "author": {
+      "@type": "Organization",
+      "@id": "https://www.aliba.online/relaxheal/#organization",
+      "name": "relax heal"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "https://www.aliba.online/relaxheal/#organization",
+      "name": "relax heal",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.aliba.online/relaxheal/%E7%94%BB%E5%83%8F/%E3%83%AD%E3%82%B4/1464%C3%97600.png"
+      }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "relax heal TOP",
+        "item": "https://www.aliba.online/relaxheal/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "コラム一覧",
+        "item": "https://www.aliba.online/relaxheal/column/index.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること",
+        "item": "https://www.aliba.online/relaxheal/column/chair-cushion-guide.html"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "座面より大きいクッションを敷いてもいいですか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "おすすめしません。座面から縁がはみ出すと、座ったときに不安定になることがあります。座面の平らな部分と同じか、やや小さいものを選んでください。丸い座面に四角いクッションを敷くなら、向かい合う角と角を結んだ長さが、座面の直径以下かどうかも確かめてください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "ゲーミングチェアにもクッションは敷けますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "座面の平らな部分に収まる大きさなら敷けます。左右の盛り上がりの内側と、ひじ掛けの間を測り、狭いほうの幅に合わせてください。敷いて足の裏が床に着かなくなったら、下げられる範囲で座面を下げます。それでも届かなければ、薄いクッションを検討してください。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1枚のクッションを、ダイニングチェアとオフィスチェアの両方で使えますか？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "両方の座面に収まる大きさなら使えます。幅は2脚のうち狭いほう、奥行きは短いほうに合わせてください。座る高さとずれにくさは、それぞれの椅子で確かめましょう。"
+        }
+      }
+    ]
+  }
+  </script>
+<link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html#" class="logo-link">
+        <img src="../画像/ロゴ/linkedin_banner_image_1.png" alt="relax heal" class="logo-image" />
+      </a>
+      <button class="hamburger-btn" aria-label="メニュー" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="global-nav">
+        <ul>
+          <li class="has-dropdown">
+            <a href="#">商品カテゴリー</a>
+            <div class="dropdown-panel">
+              <div class="dropdown-category">
+                <button class="dropdown-category-btn" data-category="gel">
+                  <span>ゲルクッション</span>
+                  <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="dropdown-subcategories">
+                  <a href="../categories/normal.html">通常サイズ</a>
+                  <a href="../categories/large.html">大判サイズ</a>
+                  <a href="../categories/color-cover.html">カラーカバー</a>
+                  <a href="../categories/thick.html">極厚タイプ</a>
+                  <a href="../categories/donut.html">ドーナツ型</a>
+                </div>
+              </div>
+              <a href="../categories/low-rebound.html" class="dropdown-category-link">低反発クッション</a>
+              <a href="../categories/neck-stretcher.html" class="dropdown-category-link">ネックストレッチャー</a>
+              <a href="../categories/all.html" class="dropdown-category-link nav-all-products">全ての商品を見る</a>
+            </div>
+          </li>
+          <li><a href="../index.html#supervision">信頼と実績</a></li>
+          <li><a href="../index.html#products">新着アイテム</a></li>
+          <li><a href="../index.html#product-series">商品シリーズ</a></li>
+          <li><a href="../index.html#concept">ブランドコンセプト</a></li>
+          <li><a href="../index.html#news">お知らせ</a></li>
+          <li class="nav-back-to-top"><a href="../index.html#">トップに戻る</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="category-page">
+    <div class="column-article-container">
+      <nav class="breadcrumb">
+        <a href="../index.html">ホーム</a> &gt; <a href="index.html">コラム一覧</a> &gt; <span>椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること</span>
+      </nav>
+
+      <article class="column-article">
+        <header class="column-article-header">
+          <p class="column-article-date"><time datetime="2026-12-28">2026.12.28</time></p>
+          <h1 class="column-article-title">椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること</h1>
+        </header>
+
+        <div class="column-article-body">
+          <p>椅子に敷くクッションは、大きさ、厚み、素材の順に決めると選びやすくなります。最初にメジャーで座面の平らな部分を測り、その幅と奥行きに収まるものを探しましょう。</p>
+          <p>厚みはクッションを敷いたときに座る高さで、素材は好みの座り心地で決めます。椅子の形によって最初に確かめることが違うので、下の表で自分の椅子に近いものを探してください。</p>
+
+          <h2>まず座面の平らな部分を測る</h2>
+          <p>測るのは椅子全体の幅ではなく、お尻と太ももがのる平らな部分です。</p>
+          <ul>
+            <li><strong>幅</strong>：平らな部分の左端から右端まで。ひじ掛けの間のほうが狭い椅子は、狭いほうの数字を使う</li>
+            <li><strong>奥行き</strong>：背もたれの手前から、平らな部分の前の端まで</li>
+            <li><strong>丸い座面</strong>：いちばん広い所の直径</li>
+          </ul>
+          <p>販売ページでクッションの幅と奥行きを見て、測った座面に収まるかを確かめます。座面から縁がはみ出すと、座ったときに不安定になることがあります。</p>
+          <p>丸い座面に四角いクッションを敷くときは、クッションの向かい合う角と角を結んだ長さも見てください。その長さが座面の直径より長ければ、角が座面の外に出ます。</p>
+
+          <h2>椅子の種類別に、最初に確かめること</h2>
+          <style>
+            .cushion-compare {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 18px 0;
+              font-size: 15px;
+            }
+            .cushion-compare th,
+            .cushion-compare td {
+              border: 1px solid var(--border);
+              padding: 12px 14px;
+              text-align: left;
+              vertical-align: top;
+            }
+            .cushion-compare thead th {
+              background: var(--accent-soft);
+              color: var(--text);
+              font-weight: 700;
+            }
+            .cushion-compare tbody th {
+              background: var(--panel-soft);
+            }
+            @media (max-width: 768px) {
+              .cushion-compare { font-size: 13px; }
+              .cushion-compare th,
+              .cushion-compare td { padding: 9px 8px; }
+            }
+          </style>
+          <div style="overflow-x:auto;">
+            <table class="cushion-compare">
+              <thead>
+                <tr>
+                  <th scope="col">椅子</th>
+                  <th scope="col">最初に確かめること</th>
+                  <th scope="col">選び方の目安</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">木のダイニングチェア</th>
+                  <td>座面の硬さと、座面からテーブルの天板までの高さ</td>
+                  <td>座面の硬さを感じるなら厚めも候補に。敷いて座り、テーブルが低く感じないかを確かめる</td>
+                </tr>
+                <tr>
+                  <th scope="row">オフィスチェア</th>
+                  <td>座面とひじ掛けの高さを変えられるか</td>
+                  <td>敷いて足の裏が床に着かなければ、座面を下げる。下げられない椅子なら、薄いものを選ぶ。ひじ掛けの高さを変えられる場合は、いつもの姿勢でひじを置ける高さにする</td>
+                </tr>
+                <tr>
+                  <th scope="row">ゲーミングチェア</th>
+                  <td>座面の左右が盛り上がっていないか</td>
+                  <td>盛り上がりの内側と、ひじ掛けの間を測り、狭いほうに収まる大きさにする</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>ゲーミングチェアは盛り上がりの内側を測る</h3>
+          <p>ゲーミングチェアには、座面の左右が盛り上がった形のものがあります。端から端まで測ると、クッションを平らに置ける幅より大きい数字になってしまいます。測るのは左右の盛り上がりの内側です。ひじ掛けの間がそれより狭ければ、そちらの幅を使いましょう。</p>
+          <p>内側の幅より大きいクッションを敷くと、縁が盛り上がりに乗り上げて、まんなかが座面から浮くことがあります。置いたら手を離し、椅子の正面から、クッションのまんなかと座面の間にすき間がないかを見てください。</p>
+          <h3>車のシートで使うとき</h3>
+          <p>車では、座る高さが変わると運転の姿勢も変わります。「<a href="car-seat-cushion-guide.html">車のシート用クッションの選び方</a>」に、運転する前に確かめることをまとめています。</p>
+
+          <h2>厚みと素材を決める</h2>
+          <p>大きさが決まったら、次は厚みです。クッションを敷くと座る位置は高くなり、どれだけ高くなるかは厚さと沈み方で変わります。今の椅子で足の裏がやっと床に着くくらいなら、厚いものは避けたほうが高さを合わせやすいでしょう。くわしくは「<a href="gel-cushion-thickness.html">ゲルクッションの厚みの選び方</a>」をご覧ください。</p>
+          <p>素材は座り心地の好みで選びます。押し返すような弾力が好みなら、ゲルが候補です。ゆっくり沈んで包み込まれる座り心地が好きな方には、低反発が向いています。違いは「<a href="gel-vs-lowrebound.html">ゲルクッションと低反発クッションの違いと選び方</a>」で比べています。</p>
+          <p>中央に穴のあるドーナツ型のクッション（円座）を考えている方は、「<a href="donut-cushion-guide.html">円座クッションのメリット・デメリット</a>」で、向いている人を確かめてから選んでください。</p>
+
+          <h2>敷いたら、いつもの姿勢で座ってみる</h2>
+          <p>クッションを敷いたら、その椅子でふだんしていることを試します。食事をする、文字を書く、コントローラーを持つなど、いつもの動きで構いません。</p>
+          <ul>
+            <li>足の裏が床に着いているか</li>
+            <li>テーブルや机の高さが手元に合うか</li>
+            <li>立ったり座ったりしたとき、クッションがずれないか</li>
+            <li>クッションの縁が座面から浮いていないか</li>
+          </ul>
+
+          <h2>座面に合う relax heal のクッションを探す</h2>
+          <p>relax heal（リラックスヒール）では、ゲルクッションを大きさと厚みで分けています。</p>
+          <ul>
+            <li><strong>大きさで選ぶ</strong>：<a href="../categories/normal.html">通常サイズ</a>と<a href="../categories/large.html">大判サイズ</a>。一覧の商品を押すと Amazon の商品ページが開くので、「サイズ」の数字が座面に収まるかを見る</li>
+            <li><strong>厚みで選ぶ</strong>：厚さ6cmの<a href="../categories/thick.html">極厚タイプ</a></li>
+            <li><strong>素材や形で選ぶ</strong>：ゆっくり沈む素材なら<a href="../categories/low-rebound.html">低反発クッション</a>、穴のある形なら<a href="../categories/donut.html">ドーナツ型</a></li>
+          </ul>
+
+          <h2>よくある質問</h2>
+          <h3>座面より大きいクッションを敷いてもいいですか？</h3>
+          <p>おすすめしません。座面から縁がはみ出すと、座ったときに不安定になることがあります。座面の平らな部分と同じか、やや小さいものを選んでください。丸い座面に四角いクッションを敷くなら、向かい合う角と角を結んだ長さが、座面の直径以下かどうかも確かめてください。</p>
+
+          <h3>ゲーミングチェアにもクッションは敷けますか？</h3>
+          <p>座面の平らな部分に収まる大きさなら敷けます。左右の盛り上がりの内側と、ひじ掛けの間を測り、狭いほうの幅に合わせてください。敷いて足の裏が床に着かなくなったら、下げられる範囲で座面を下げます。それでも届かなければ、薄いクッションを検討してください。</p>
+
+          <h3>1枚のクッションを、ダイニングチェアとオフィスチェアの両方で使えますか？</h3>
+          <p>両方の座面に収まる大きさなら使えます。幅は2脚のうち狭いほう、奥行きは短いほうに合わせてください。座る高さとずれにくさは、それぞれの椅子で確かめましょう。</p>
+        </div>
+
+        <div class="column-article-cta">
+          <p>relax heal（リラックスヒール）は、ゲルクッションと姿勢ケア雑貨を展開しています。</p>
+          <a class="column-cta-btn" href="../categories/all.html">商品を見る</a>
+        </div>
+
+        <div class="column-article-back">
+          <a href="index.html">‹ コラム一覧に戻る</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <h3 class="footer-logo">relax heal</h3>
+          <p style="margin-top: 8px; font-size: 14px;">快適な座り心地を追求したゲルクッション</p>
+        </div>
+        <div>
+          <h4>メニュー</h4>
+          <ul>
+            <li><a href="../index.html#supervision">信頼と実績</a></li>
+            <li><a href="../index.html#products">新着アイテム</a></li>
+            <li><a href="../index.html#product-series">商品シリーズ</a></li>
+            <li><a href="../index.html#concept">ブランドコンセプト</a></li>
+            <li><a href="../index.html#news">お知らせ</a></li>
+            <li><a href="index.html">コラム</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>ポリシー</h4>
+          <ul>
+            <li><a href="../policies/terms.html">特定商取引法に基づく表示</a></li>
+            <li><a href="../policies/returns.html">返品・交換について</a></li>
+            <li><a href="../policies/shipping.html">配送ポリシー</a></li>
+            <li><a href="https://www.aliba.online/policies/privacy/">プライバシーポリシー</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>お問い合わせ</h4>
+          <ul>
+            <li><a href="../policies/contact.html">お問い合わせフォーム</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 relax heal. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+  <style>
+    .category-page {
+      background: var(--bg);
+      min-height: 80vh;
+      padding-top: 80px;
+    }
+
+    .column-article-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .breadcrumb {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-strong);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb span {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .column-article {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 40px 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .column-article-header {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .column-article-date {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .column-article-title {
+      font-size: 1.7rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .column-article-body {
+      font-size: 16px;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    .column-article-body h2 {
+      font-size: 1.3rem;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--accent);
+      line-height: 1.5;
+    }
+
+    .column-article-body h3 {
+      font-size: 1.1rem;
+      margin: 28px 0 10px;
+      line-height: 1.5;
+    }
+
+    .column-article-body p {
+      margin: 14px 0;
+    }
+
+    .column-article-body ul,
+    .column-article-body ol {
+      margin: 14px 0;
+      padding-left: 24px;
+    }
+
+    .column-article-body li {
+      margin: 6px 0;
+    }
+
+    .column-article-body a {
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .column-article-body a:hover {
+      text-decoration: underline;
+    }
+
+    .column-article-cta {
+      margin-top: 40px;
+      padding: 28px 24px;
+      background: var(--accent-soft);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .column-article-cta p {
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .column-cta-btn {
+      display: inline-block;
+      padding: 12px 36px;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-weight: 600;
+      border-radius: 999px;
+      transition: opacity 0.2s ease;
+    }
+
+    .column-cta-btn:hover {
+      opacity: 0.85;
+    }
+
+    .column-article-back {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .column-article-back a {
+      color: var(--accent-strong);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .column-article-back a:hover {
+      text-decoration: underline;
+    }
+
+    /* モバイル対応 */
+    @media (max-width: 768px) {
+      .category-page {
+        padding-top: 60px;
+      }
+
+      .column-article-container {
+        padding: 24px 16px 60px;
+      }
+
+      .column-article {
+        padding: 28px 20px 32px;
+      }
+
+      .column-article-title {
+        font-size: 1.35rem;
+      }
+
+      .column-article-body {
+        font-size: 15px;
+      }
+    }
+  </style>
+</body>
+</html>
