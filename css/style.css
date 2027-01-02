@@ -382,6 +382,11 @@ section[id] {
     max-height: 380px;
     overflow: visible;
   }
+
+  /* 2027-01-02: 左右に見せるスライドがページ幅を押し広げ、横に動いていたので、横だけ画面の端で切る */
+  .hero-carousel {
+    overflow-x: clip;
+  }
 }
 
 .carousel-track {
